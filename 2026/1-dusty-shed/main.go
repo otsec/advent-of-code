@@ -1,15 +1,13 @@
 package main
 
 import (
-	"bytes"
 	_ "embed"
 	"flag"
 	"fmt"
-	"os/exec"
-	"regexp"
 	"slices"
-	"strconv"
 	"strings"
+
+	"github.com/otsec/advent-of-code/aoc"
 )
 
 //go:embed input.txt
@@ -31,17 +29,17 @@ func main() {
 
 	if part == 1 {
 		ans := part1(input)
-		CopyToClipboard(fmt.Sprintf("%v", ans))
+		aoc.CopyToClipboard(fmt.Sprintf("%v", ans))
 		fmt.Println("Output:", ans)
 	} else {
 		ans := part2(input)
-		CopyToClipboard(fmt.Sprintf("%v", ans))
+		aoc.CopyToClipboard(fmt.Sprintf("%v", ans))
 		fmt.Println("Output:", ans)
 	}
 }
 
 func part1(input string) int {
-	parsed := parseNumbers(input)
+	parsed := aoc.ParseNumbers(input)
 
 	mapIdCount := map[int]int{}
 	for _, num := range parsed {
@@ -61,7 +59,7 @@ func part1(input string) int {
 }
 
 func part2(input string) (ans int) {
-	parsed := parseNumbers(input)
+	parsed := aoc.ParseNumbers(input)
 
 	mapIdCount := map[int]int{}
 	for _, num := range parsed {
@@ -78,31 +76,4 @@ func part2(input string) (ans int) {
 	})
 
 	return ids[0] * ids[1] * ids[2]
-}
-
-func parseNumbers(input string) []int {
-	re := regexp.MustCompile(`\d+`)
-	matches := re.FindAllString(input, -1)
-	nums := make([]int, len(matches))
-	for i, match := range matches {
-		nums[i], _ = strconv.Atoi(match)
-	}
-	return nums
-}
-
-// CopyToClipboard is for macOS
-func CopyToClipboard(text string) error {
-	command := exec.Command("pbcopy")
-	command.Stdin = bytes.NewReader([]byte(text))
-
-	if err := command.Start(); err != nil {
-		return fmt.Errorf("error starting pbcopy command: %w", err)
-	}
-
-	err := command.Wait()
-	if err != nil {
-		return fmt.Errorf("error running pbcopy %w", err)
-	}
-
-	return nil
 }

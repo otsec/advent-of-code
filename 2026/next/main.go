@@ -1,12 +1,12 @@
 package main
 
 import (
-	"bytes"
 	_ "embed"
 	"flag"
 	"fmt"
-	"os/exec"
 	"strings"
+
+	"github.com/otsec/advent-of-code/aoc"
 )
 
 //go:embed input.txt
@@ -28,46 +28,25 @@ func main() {
 
 	if part == 1 {
 		ans := part1(input)
-		CopyToClipboard(fmt.Sprintf("%v", ans))
+		aoc.CopyToClipboard(fmt.Sprintf("%v", ans))
 		fmt.Println("Output:", ans)
 	} else {
 		ans := part2(input)
-		CopyToClipboard(fmt.Sprintf("%v", ans))
+		aoc.CopyToClipboard(fmt.Sprintf("%v", ans))
 		fmt.Println("Output:", ans)
 	}
 }
 
 func part1(input string) (ans int) {
-	parsed := parseInput(input)
+	parsed := aoc.ParseLines(input)
 	_ = parsed
 
 	return ans
 }
 
 func part2(input string) (ans int) {
-	parsed := parseInput(input)
+	parsed := aoc.ParseLines(input)
 	_ = parsed
 
 	return ans
-}
-
-func parseInput(input string) []string {
-	return strings.Split(input, "\n")
-}
-
-// CopyToClipboard is for macOS
-func CopyToClipboard(text string) error {
-	command := exec.Command("pbcopy")
-	command.Stdin = bytes.NewReader([]byte(text))
-
-	if err := command.Start(); err != nil {
-		return fmt.Errorf("error starting pbcopy command: %w", err)
-	}
-
-	err := command.Wait()
-	if err != nil {
-		return fmt.Errorf("error running pbcopy %w", err)
-	}
-
-	return nil
 }
